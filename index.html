@@ -2433,9 +2433,17 @@ document.addEventListener('click', function (ev) {
     if (!confirm('Dar baixa em ' + plural(blin.length, 'pendência', 'pendências') + ' de ' + bemp + ' só neste mês?\n\nTodas saem da pendência do mês. No próximo mês voltam a ser cobradas normalmente.')) return;
     if (!REAL) { aviso('Baixadas ' + blin.length + ' pendências de ' + bemp + '.'); return; }
     a.classList.add('carregando');
-    api('quitaBaixarEmpresa', { empresa: bemp, mes: mesBase(), itens: blin.map(function (l) { return { linha: l }; }) }).then(function (r) {
-      aviso(plural((r && r.baixados) || blin.length, 'pendência baixada', 'pendências baixadas') + ' em ' + bemp + '.'); aplicarVM(r, true);
-    }).catch(function (e) { a.classList.remove('carregando'); falhou(e); });
+    var bItens = blin.map(function (l) { return { linha: l }; });
+    var bReconc = function () { if (SITE) { S.atualizando = true; desenharTopo(); api('quitaSincronizar', mesBase()).then(function (d) { S.atualizando = false; S.geradoEm = new Date().toISOString(); aplicarVM(d, true); }).catch(function () { S.atualizando = false; a.classList.remove('carregando'); desenharTopo(); }); } };
+    var bViaApps = function () { api('quitaBaixarEmpresa', { empresa: bemp, mes: mesBase(), itens: bItens }).then(function (r) { aviso(plural((r && r.baixados) || blin.length, 'pendência baixada', 'pendências baixadas') + ' em ' + bemp + '.'); aplicarVM(r, true); }).catch(function (e) { a.classList.remove('carregando'); falhou(e); }); };
+    if (SITE) {
+      chamarEdge('quita-situacao', { mes: mesBase(), itens: bItens }).then(function (r) {
+        if (r && r.ok) { aviso(plural(r.baixados || blin.length, 'pendência baixada', 'pendências baixadas') + ' em ' + bemp + '.' + (r.__ms != null ? ' (direto no banco · ' + r.__ms + ' ms)' : '')); return bReconc(); }
+        bViaApps();
+      }).catch(function () { bViaApps(); });
+      return;
+    }
+    bViaApps();
     return;
   }
   if (ac === 'relerEmp') {
@@ -2495,7 +2503,7 @@ function mudarSituacao(sel) {
     reconciliar();
   };
   var viaApps = function () { api('quitaMudarSituacao', args).then(function (r) { sucesso(r, false); }).catch(function (e) { sel.disabled = false; sel.value = ''; falhou(e); }); };
-  if (EDGE && SITE) {
+  if (SITE) { // rápido pelo Supabase, com queda para o Apps Script se falhar
     chamarEdge('quita-situacao', args).then(function (r) { if (r && r.ok) return sucesso(r, true); viaApps(); }).catch(function () { viaApps(); });
     return;
   }

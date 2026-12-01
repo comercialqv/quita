@@ -1,6 +1,8 @@
-// Prova de conceito: "mudar situação" / "baixar" rodando como Supabase Edge Function (fora do Apps Script).
-// Faz só o trabalho de banco (rápido). O espelho da planilha e o recálculo do painel continuam no Apps Script,
-// chamados pelo site em segundo plano — por isso a ação responde na hora.
+// Ações "só banco" rodando como Supabase Edge Function (fora do Apps Script), rápidas:
+//  - mudar situação (situação / baixa / baixaMes) de 1 parcelamento;
+//  - baixar o que falta (baixaMes em vários itens de uma empresa de uma vez) via d.itens.
+// Não faz espelho da planilha nem recálculo do painel — o site reconcilia chamando quitaSincronizar
+// (Apps Script) em 2º plano, por isso a ação responde na hora.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const SITUACOES = ['Ativo', 'Aguardando celebração', 'Atualizar', 'Concluído', 'Cancelado', 'Rompido'];
@@ -42,6 +44,38 @@ Deno.serve(async (req) => {
     if (papel !== 'admin') return json({ ok: false, erro: 'Seu acesso é só de leitura.' }, 403);
 
     const d = await req.json();
+    const mes = /^\d{4}-\d{2}$/.test(String(d.mes || '')) ? d.mes : new Date().toISOString().slice(0, 7);
+    const quando = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    const achar = async (id0: number, linha: number) => {
+      const q = sb.from('parcelamentos').select('id,situacao,numero,tipo,clientes(nome)').limit(1);
+      const { data } = id0 ? await q.eq('id', id0) : await q.eq('linha_planilha', linha);
+      return data && data[0];
+    };
+    const anotacaoAtual = async (pid: number) => {
+      const { data } = await sb.from('anotacoes').select('texto').eq('parcelamento_id', pid).eq('mes', mes).limit(1);
+      return data && data[0];
+    };
+    const gravar = (pid: number, texto: string) =>
+      sb.from('anotacoes').upsert({ parcelamento_id: pid, mes, texto }, { onConflict: 'parcelamento_id,mes' });
+
+    // ----- Lote: baixar o que falta de uma empresa (baixaMes em vários de uma vez) -----
+    if (Array.isArray(d.itens) && d.itens.length) {
+      let n = 0;
+      for (const it of d.itens) {
+        const id0 = parseInt(it.id, 10) || 0, linha = parseInt(it.linha, 10) || 0;
+        if (!id0 && !linha) continue;
+        const p = await achar(id0, linha);
+        if (!p) continue;
+        const ja = await anotacaoAtual(p.id);
+        const nota = `Baixado este mês (marcado ${quando})`;
+        const txt = ja?.texto ? (/baixado este m/i.test(ja.texto) ? ja.texto : String(ja.texto).trim() + ' | ' + nota) : nota;
+        await gravar(p.id, txt);
+        n++;
+      }
+      return json({ ok: true, baixados: n });
+    }
+
+    // ----- 1 parcelamento: situação / baixa / baixaMes -----
     const situacao = String(d.situacao || '').trim();
     const baixaMes = d.baixaMes === true || situacao === '__baixames';
     const baixa = d.baixa === true || situacao === '__baixa';
@@ -49,9 +83,7 @@ Deno.serve(async (req) => {
 
     const id0 = parseInt(d.id, 10) || 0, linha = parseInt(d.linha, 10) || 0;
     if (!id0 && !linha) return json({ ok: false, erro: 'Parcelamento não informado.' }, 400);
-    const q = sb.from('parcelamentos').select('id,situacao,numero,tipo,clientes(nome)').limit(1);
-    const { data: ps } = id0 ? await q.eq('id', id0) : await q.eq('linha_planilha', linha);
-    const p = ps && ps[0];
+    const p = await achar(id0, linha);
     if (!p) return json({ ok: false, erro: 'Parcelamento não encontrado. Atualize a tela.' }, 404);
 
     const conf = d.conferir || {};
@@ -59,25 +91,19 @@ Deno.serve(async (req) => {
     if (!empOk || !numConfere(conf.numero, p.numero))
       return json({ ok: false, erro: 'Esse parcelamento mudou desde que a tela abriu. Atualize e tente de novo.' }, 409);
 
-    const mes = /^\d{4}-\d{2}$/.test(String(d.mes || '')) ? d.mes : new Date().toISOString().slice(0, 7);
-    const quando = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-    const { data: aj } = await sb.from('anotacoes').select('texto').eq('parcelamento_id', p.id).eq('mes', mes).limit(1);
-    const ja = aj && aj[0];
-    const gravar = (texto: string) =>
-      sb.from('anotacoes').upsert({ parcelamento_id: p.id, mes, texto }, { onConflict: 'parcelamento_id,mes' });
-
+    const ja = await anotacaoAtual(p.id);
     if (baixa || baixaMes) {
       const nota = baixaMes ? `Baixado este mês (marcado ${quando})` : `Cliente entra e baixa a guia sozinho (marcado ${quando})`;
       const jaMarca = baixaMes ? /baixado este m/i : /entra e baixa/i;
       const txt = ja?.texto ? (jaMarca.test(ja.texto) ? ja.texto : String(ja.texto).trim() + ' | ' + nota) : nota;
-      await gravar(txt);
+      await gravar(p.id, txt);
       return json({ ok: true, id: p.id, baixa, baixaMes });
     }
 
     const antes = p.situacao || '—';
     if (situacao !== p.situacao) await sb.from('parcelamentos').update({ situacao }).eq('id', p.id);
     const linhaNota = `Situação: ${antes} → ${situacao} (${quando})` + (d.nota && String(d.nota).trim() ? ' — ' + String(d.nota).trim() : '');
-    await gravar(ja?.texto ? String(ja.texto).trim() + ' | ' + linhaNota : linhaNota);
+    await gravar(p.id, ja?.texto ? String(ja.texto).trim() + ' | ' + linhaNota : linhaNota);
     return json({ ok: true, id: p.id, situacao, inativo: STATUS_INATIVO.test(situacao) });
   } catch (e) {
     return json({ ok: false, erro: String((e as Error)?.message || e) }, 500);
