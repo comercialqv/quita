@@ -2344,7 +2344,7 @@ document.addEventListener('click', function (ev) {
   }
   if (t.id === 'gveu') { if (S.exp || S.tela === 'planilha') { S.exp = null; S.novoParc = false; return gaveta(); } S.parcAberto = null; S.envAberto = null; S.cliAberto = null; S.parcEdit = false; S.cliEdit = false; S.novoParc = false; return desenhar(); }
   var ab = t.closest('[data-abrir]'); if (ab) { if (ab.getAttribute('data-abrir')) window.open(ab.getAttribute('data-abrir'), '_blank'); return; }
-  var cp2 = t.closest('[data-comp]'); if (cp2) { S.compAberto = false; if (REAL) return carregar(cp2.getAttribute('data-comp')); VM.competencia = cp2.getAttribute('data-comp'); return desenhar(); }
+  var cp2 = t.closest('[data-comp]'); if (cp2) { var mc = cp2.getAttribute('data-comp'); S.compAberto = false; S.escolheuMes = mc !== mesAtualCli(); if (REAL) return carregar(mc); VM.competencia = mc; return desenhar(); }
   if (S.compAberto && !t.closest('[data-acao="competencia"]')) { S.compAberto = false; desenharTopo(); }
   var es2 = t.closest('[data-escopo]'); if (es2) { S.escolha = es2.getAttribute('data-escopo') === 'alguns' ? (S.escolha || {}) : null; return desenharConteudo(); }
   if (t.matches('[data-escolha]')) { S.escolha[t.getAttribute('data-escolha')] = t.checked; return desenharConteudo(); }
@@ -2495,6 +2495,17 @@ function salvarConfig(qual, botao) {
 document.addEventListener('dragover', function (ev) { if (ev.dataTransfer && [].indexOf.call(ev.dataTransfer.types || [], 'Files') >= 0) { ev.preventDefault(); var d = document.getElementById('drop'); if (d) d.classList.add('sobre'); } });
 document.addEventListener('dragleave', function (ev) { var d = document.getElementById('drop'); if (d && !ev.relatedTarget) d.classList.remove('sobre'); });
 document.addEventListener('drop', function (ev) { if (!ev.dataTransfer || !ev.dataTransfer.files.length) return; ev.preventDefault(); var d = document.getElementById('drop'); if (d) d.classList.remove('sobre'); if (VM) anexar(ev.dataTransfer.files); });
+// Virada de mês: se o app ficar aberto e o mês do calendário avançar (ou ao voltar para a aba),
+// troca sozinho para o mês atual — a menos que a pessoa tenha escolhido um mês antigo à mão (S.escolheuMes).
+function checarVirada() {
+  if (!VM || S.escolheuMes || S.estado === 'carregando') return;
+  if (typeof EDIT !== 'undefined' && EDIT) return; // não interromper edição de célula na Planilha
+  var atual = mesAtualCli();
+  if (atual > VM.competencia) carregar(atual);
+}
+document.addEventListener('visibilitychange', function () { if (!document.hidden) checarVirada(); });
+window.addEventListener('focus', checarVirada);
+setInterval(checarVirada, 5 * 60000);
 (function iniciar() {
   var tm = ler('tema'); if (tm) document.documentElement.dataset.theme = tm;
   var tl = location.search.match(/tela=(\w+)/); if (tl) S.tela = tl[1];
