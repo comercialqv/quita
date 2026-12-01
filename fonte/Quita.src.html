@@ -1771,6 +1771,20 @@ function gerarXlsx(planilhas) {
 /* ============================== servidor (Apps Script) ============================== */
 var SITE = window.QUITA_SITE || null; // site proprio: { url, chave } do Supabase (chave publica)
 var REAL = !!SITE || !!(window.google && google.script && google.script.run), TK = '';
+var EDGE = /[?&]edge=1/.test(location.search); // prova de conceito: ações direto no Supabase (fora do Apps Script)
+// Chama uma Edge Function do Supabase com o login atual. Devolve o JSON + __ms (tempo da ida e volta).
+function chamarEdge(fn, corpo) {
+  return SB.auth.getSession().then(function (r) {
+    var tok = r.data && r.data.session && r.data.session.access_token;
+    if (!tok) throw 'Entre de novo no Quita.';
+    var t0 = (window.performance || Date).now();
+    return fetch(SITE.url + '/functions/v1/' + fn, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SITE.chave, Authorization: 'Bearer ' + tok },
+      body: JSON.stringify(corpo || {})
+    }).then(function (resp) { return resp.json().then(function (j) { j.__ms = Math.round((window.performance || Date).now() - t0); return j; }); });
+  });
+}
 var SB = null, SCRIPT_URL = '';
 function api(fn) {
   var a = [].slice.call(arguments, 1);
@@ -2470,10 +2484,17 @@ function mudarSituacao(sel) {
   var args = baixaMes ? { linha: linha, baixaMes: true, mes: mesBase(), conferir: { empresa: emp, numero: num } }
            : baixa ? { linha: linha, baixa: true, mes: mesBase(), conferir: { empresa: emp, numero: num } }
            : { linha: linha, situacao: nova, mes: mesBase(), conferir: { empresa: emp, numero: num } };
-  api('quitaMudarSituacao', args).then(function (r) {
-    aviso((baixa || baixaMes) ? okmsg : ('Situação de "' + rot + '" alterada para ' + nova + '.' + (r && r.inativo ? ' Saiu das pendências.' : '')));
-    if (SITE) { S.atualizando = true; desenharTopo(); api('quitaSincronizar', mesBase()).then(function (d) { S.atualizando = false; S.geradoEm = new Date().toISOString(); aplicarVM(d, true); }).catch(function () { S.atualizando = false; desenharTopo(); }); }
-  }).catch(function (e) { sel.disabled = false; sel.value = ''; falhou(e); });
+  var reconciliar = function () { if (SITE) { S.atualizando = true; desenharTopo(); api('quitaSincronizar', mesBase()).then(function (d) { S.atualizando = false; S.geradoEm = new Date().toISOString(); aplicarVM(d, true); }).catch(function () { S.atualizando = false; desenharTopo(); }); } };
+  var sucesso = function (r, viaEdge) {
+    aviso(((baixa || baixaMes) ? okmsg : ('Situação de "' + rot + '" alterada para ' + nova + '.' + (r && r.inativo ? ' Saiu das pendências.' : ''))) + (viaEdge && r && r.__ms != null ? ' (direto no banco · ' + r.__ms + ' ms)' : ''));
+    reconciliar();
+  };
+  var viaApps = function () { api('quitaMudarSituacao', args).then(function (r) { sucesso(r, false); }).catch(function (e) { sel.disabled = false; sel.value = ''; falhou(e); }); };
+  if (EDGE && SITE) {
+    chamarEdge('quita-situacao', args).then(function (r) { if (r && r.ok) return sucesso(r, true); viaApps(); }).catch(function () { viaApps(); });
+    return;
+  }
+  viaApps();
 }
 document.getElementById('pbusca').addEventListener('input', function (ev) { filtrarBusca(ev.target.value); });
 
