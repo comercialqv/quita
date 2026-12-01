@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Quita · © 2026 Lucas Queiroz Gedião / Queiroz & Venâncio. Todos os direitos reservados. Uso, cópia ou redistribuição sem autorização por escrito são proibidos. -->
 <html lang="pt-BR" data-theme="escuro">
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://dvpuyudsemvjtzfjlfsm.supabase.co wss://dvpuyudsemvjtzfjlfsm.supabase.co https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; object-src 'none'">
@@ -580,6 +581,54 @@ body.sem-sessao .app,body.sem-sessao .barra-inferior,body.sem-sessao .lote{displ
 .cli-parcs small{color:var(--text-3);grid-column:1/2}
 @media (max-width:760px){.form-q .dupla{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== revisão dez/2026: celular, tablet, Excel e perfis ===== */
+.filtros{min-width:0;max-width:100%}
+.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.gm-cab b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exp-meses{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.exp-escolher summary{cursor:pointer;color:var(--text-2);font-size:var(--t-13);padding:4px 0}
+.exp-mes-ck{margin-top:6px}
+.exp-resumo{margin:0;font-size:var(--t-12)}.exp-resumo b{color:var(--text-1);font-weight:500}
+.lote .curto{display:none}
+.chip-papel{white-space:nowrap}
+@media (max-width:1180px){.chip-rodada .txt{display:none}}
+@media (max-width:1100px){.tab-wrap{overflow-x:auto}}
+@media (min-width:761px) and (max-width:1023px){
+  .busca{min-width:0;flex:1 1 auto;max-width:260px}.busca kbd{display:none}
+  .busca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:1023px){
+  .topo .btn.pri .longo{display:none}.topo .btn.pri .curto{display:inline}
+  .chip-atual .txt{display:none}
+}
+@media (max-width:760px){
+  .cab-tela>div:last-child:not(:first-child){margin-left:0!important;width:100%;flex-wrap:wrap}
+  .cab-tela>div:last-child:not(:first-child)>.btn{flex:1 1 auto;justify-content:center}
+  .lote{gap:8px;padding:8px 8px 8px 12px}
+  .gm-acoes{flex-wrap:wrap}
+}
+.regua-mes .marcas.duas{height:32px}.regua-mes .marcas.duas .lim{top:16px}
+.regua-mes .marcas span:first-child{max-width:none}
+@media (max-width:420px){.lote .longo{display:none}.lote .curto{display:inline}.lote .t2{display:none}}
+@media (max-width:380px){.topo{padding:0 10px;gap:6px}.topo [data-acao="competencia"]{padding:0 8px}.topo .btn.pri{padding:0 10px}}
+@media (pointer:coarse){
+  .cb{width:24px;height:24px}
+  .sel-sit{min-height:34px}
+  .btn.p.ico{min-width:36px;min-height:36px}
+  .tab th button,.pl-tab th button{min-height:32px}
+}
+/* perfis sem permissão não veem os botões que não podem usar */
+body[data-papel="operador"] [data-acao="rodar"],body[data-papel="operador"] [data-acao="enviarTodos"],body[data-papel="operador"] [data-acao="selTodos"],
+body[data-papel="operador"] [data-acao="novoParc"],body[data-papel="operador"] [data-pl-acao="novo"],body[data-papel="operador"] [data-acao="editarParc"],
+body[data-papel="operador"] [data-acao="editarCli"],body[data-papel="operador"] [data-pl-acao="excluir"],body[data-papel="operador"] .sel-sit,
+body[data-papel="operador"] [data-acao="baixarEmp"],body[data-papel="operador"] [data-salvar],
+body[data-papel="leitura"] [data-acao="rodar"],body[data-papel="leitura"] [data-acao="enviarTodos"],body[data-papel="leitura"] [data-acao="selTodos"],
+body[data-papel="leitura"] [data-acao="novoParc"],body[data-papel="leitura"] [data-pl-acao="novo"],body[data-papel="leitura"] [data-acao="editarParc"],
+body[data-papel="leitura"] [data-acao="editarCli"],body[data-papel="leitura"] .pl-lote,body[data-papel="leitura"] .sel-sit,body[data-papel="leitura"] [data-acao="baixarEmp"],
+body[data-papel="leitura"] [data-acao="relerEmp"],body[data-papel="leitura"] [data-acao="lerGuias"],body[data-papel="leitura"] [data-tela="anexar"],
+body[data-papel="leitura"] [data-salvar],body[data-papel="leitura"] [data-wpp],body[data-papel="leitura"] [data-mail-enviado],body[data-papel="leitura"] .lin .cbx input,
+body[data-papel="leitura"] [data-pl-sel],body[data-papel="leitura"] [data-pl-todos]{display:none!important}
+body[data-papel="leitura"] .pl-tab td.ed{cursor:default}
 </style>
 </head>
 <body>
@@ -700,7 +749,8 @@ function desenharLateral() {
   var el = document.getElementById('lateral'); el.innerHTML = h;
   document.getElementById('app').classList.toggle('recolhida', S.recolhida);
   document.getElementById('inferior').innerHTML = [['hoje', 'Hoje', 'hoje'], ['parcelamentos', 'Parcelam.', 'parc'], ['envios', 'Envios', 'envios'], ['guias', 'Guias', 'guias'], ['mais', 'Mais', 'mais']].map(function (t) {
-    return '<button data-tela="' + t[0] + '"' + (S.tela === t[0] ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</button>';
+    var atual = S.tela === t[0] || (t[0] === 'mais' && /^(planilha|anexar|rodadas|clientes|config)$/.test(S.tela));
+    return '<button data-tela="' + t[0] + '"' + (atual ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</button>';
   }).join('');
 }
 function desenharTopo() {
@@ -708,9 +758,10 @@ function desenharTopo() {
   var ponto = !r ? '' : r.estado === 'vivo' ? 'ponto vivo" style="background:var(--accent-fg)' : r.estado === 'erro' ? 'ponto risk' : r.estado === 'parcial' ? 'ponto warn' : 'ponto';
   var h = '<button class="busca" data-acao="buscar" aria-label="Buscar">' + ic('busca') + '<span>Buscar cliente, CNPJ ou nº</span><kbd>Ctrl K</kbd></button>' +
     '<span style="position:relative"><button class="btn fan" data-acao="competencia" aria-label="Competência" aria-expanded="' + !!S.compAberto + '">' + (VM ? esc(mesExt(VM.competencia)) : '…') + ic('chev') + '</button>' +
-    (S.compAberto && VM ? '<div class="menu-comp" role="menu">' + ultimosMeses(VM.competencia.slice(0, 4) + '-' + VM.competencia.slice(5) === mesAtualCli() ? VM.competencia : mesAtualCli(), 6).reverse().map(function (m) { return '<button role="menuitem" data-comp="' + m + '" aria-current="' + (m === VM.competencia) + '">' + esc(mesExt(m)) + '</button>'; }).join('') + '</div>' : '') + '</span>' +
+    (S.compAberto && VM ? '<div class="menu-comp" role="menu">' + ultimosMeses(VM.competencia.slice(0, 4) + '-' + VM.competencia.slice(5) === mesAtualCli() ? VM.competencia : mesAtualCli(), 6).reverse().map(function (m) { return '<button role="menuitem" data-comp="' + m + '" aria-current="' + (m === VM.competencia) + '">' + esc(mesExt(m)) + (m === mesAtualCli() ? ' <span class="t3">· atual</span>' : '') + '</button>'; }).join('') + '</div>' : '') + '</span>' +
     '<div class="dir">' + (SITE && VM ? '<span class="chip-atual" title="' + (S.geradoEm ? 'Dados de ' + esc(horaCurta(S.geradoEm)) : '') + '">' + (S.atualizando ? '<span class="ponto vivo" style="background:var(--accent-fg)"></span><span class="txt">Atualizando…</span>' : '<span class="txt">Atualizado ' + esc(horaCurta(S.geradoEm)) + '</span>') + '</span>' : '') + (r ? '<span class="chip-rodada" title="Última rodada"><span class="' + ponto + '"></span><span class="txt">' + (r.estado === 'vivo' ? 'Rodada em andamento · ' + r.ok + ' de ' + r.total : 'Última rodada: ' + esc(r.quando) + ' · ' + r.ok + ' de ' + r.total) + '</span></span>' : '') +
     (S.tela === 'hoje' && VM ? botaoPrincipalHoje() : '') + '</div>';
+  if (PAPEL !== 'admin') h = h.replace('<div class="dir">', '<div class="dir"><span class="selo neu chip-papel" title="Seu perfil de acesso">' + esc(NOME_PAPEL[PAPEL]) + '</span>');
   document.getElementById('topo').innerHTML = h;
 }
 function botaoPrincipalHoje() {
@@ -720,18 +771,24 @@ function botaoPrincipalHoje() {
 function desenharFaixa() {
   var el = document.getElementById('faixa');
   if (!VM) { el.innerHTML = ''; return; }
-  var a = (VM.erro ? [{ id: 'erro', tipo: 'risk', texto: VM.erro, acao: 'Tentar agora' }] : []).concat(VM.avisos || []).filter(function (x) { return !S.faixaFechada[x.id]; })[0];
-  el.innerHTML = a ? '<div class="faixa ' + a.tipo + '" role="status">' + ic(a.tipo === 'risk' ? 'erro' : 'alerta') + '<span>' + esc(a.texto) + '</span><span class="acoes">' + (a.acao ? '<button class="btn p"' + (a.fazer ? ' data-acao="' + a.fazer + '"' : '') + '>' + esc(a.acao) + '</button>' : '') + '<button class="btn fan p ico" data-fechar="' + a.id + '" aria-label="Fechar aviso">' + ic('x') + '</button></span></div>' : '';
+  var a = (VM.erro ? [{ id: 'erro', tipo: 'risk', texto: VM.erro, acao: 'Tentar agora', fazer: 'recarregar' }] : []).concat(VM.avisos || []).filter(function (x) { return !S.faixaFechada[x.id]; })[0];
+  el.innerHTML = a ? '<div class="faixa ' + a.tipo + '" role="status">' + ic(a.tipo === 'risk' ? 'erro' : 'alerta') + '<span>' + esc(a.texto) + '</span><span class="acoes">' + (a.acao && (a.fazer || a.link) ? (a.fazer ? '<button class="btn p" data-acao="' + esc(a.fazer) + '">' : '<button class="btn p" data-abrir="' + esc(a.link) + '">') + esc(a.acao) + '</button>' : '') + '<button class="btn fan p ico" data-fechar="' + a.id + '" aria-label="Fechar aviso">' + ic('x') + '</button></span></div>' : '';
 }
 
 /* ============================== Hoje ============================== */
 var GRUPOS = { risco: ['Risco de rescisão', 'risk', 'escudo'], erro: ['Erros na rodada', 'risk', 'erro'], envio: ['Guias não enviadas', 'warn', 'envios'], novo: ['Parcelamentos novos para confirmar', '', 'novo'], reimp: ['Reimpressão pedida', '', 'reimp'], qv: ['Guias para a Q&V pagar', '', 'banco'] };
+// prazo do mês aberto no topo, comparado com hoje (mês passado, atual ou futuro)
+function prazoDoMes() {
+  var c = VM.competencia, hm = String(VM.hoje || '').slice(0, 7), n = VM.diasMes || new Date(+c.slice(0, 4), +c.slice(5), 0).getDate();
+  var limDia = Math.max(1, Math.min(+VM.limite || n, n)), limIso = c + '-' + String(limDia).padStart(2, '0');
+  return { n: n, limDia: limDia, limTxt: String(limDia).padStart(2, '0') + '/' + c.slice(5), dias: diasAte(limIso), encerrado: c < hm, futuro: c > hm,
+    hojeDia: c === hm ? +VM.hoje.slice(8) : c < hm ? n + 1 : 0 };
+}
 function diasAte(iso) { var a = VM.hoje.split('-').map(Number), b = iso.split('-').map(Number); return Math.round((new Date(b[0], b[1] - 1, b[2]) - new Date(a[0], a[1] - 1, a[2])) / 864e5); }
 function telaHoje() {
   if (S.estado === 'carregando' || !VM) return esqueletoHoje();
-  var falta = VM.esperando - VM.enviados, dias = VM.limite - +VM.hoje.slice(8);
-  var lim = String(VM.limite).padStart(2, '0') + '/' + VM.competencia.slice(5);
-  var tit = falta ? plural(falta, 'cliente sem guia enviada.', 'clientes sem guia enviada.') + ' <span class="t3">' + (dias > 1 ? 'Prazo em ' + dias + ' dias.' : dias === 1 ? 'Prazo amanhã.' : dias === 0 ? 'Prazo hoje.' : 'Prazo vencido.') + '</span>'
+  var pz = prazoDoMes(), falta = VM.esperando - VM.enviados, dias = pz.dias, lim = pz.limTxt;
+  var tit = falta ? plural(falta, 'cliente sem guia enviada.', 'clientes sem guia enviada.') + ' <span class="t3">' + (pz.encerrado ? 'Mês encerrado; o prazo era ' + lim + '.' : dias > 1 ? 'Prazo em ' + dias + ' dias.' : dias === 1 ? 'Prazo amanhã.' : dias === 0 ? 'Prazo hoje.' : 'Prazo vencido em ' + lim + '.') + '</span>'
     : 'Tudo enviado. <span class="t3">Próxima rodada em ' + esc(VM.proxima) + '.</span>';
   var h = '<h1 class="manchete">' + tit + '</h1><p class="sub">Competência ' + esc(mesExt(VM.competencia)) + ' · data limite ' + lim + '</p>';
   h += reguaMes();
@@ -759,7 +816,7 @@ function telaHoje() {
   return h;
 }
 function reguaMes() {
-  var n = VM.diasMes, hoje = +VM.hoje.slice(8), lim = VM.limite;
+  var pz = prazoDoMes(), n = pz.n, hoje = pz.hojeDia, lim = pz.limDia, noMes = hoje >= 1 && hoje <= n;
   var animar = ler('reguaDia') !== VM.hoje; if (animar) guardar('reguaDia', VM.hoje);
   var dias = '';
   for (var d = 1; d <= n; d++) {
@@ -768,9 +825,9 @@ function reguaMes() {
   }
   var pct = Math.round(VM.enviados / Math.max(1, VM.esperando) * 100);
   var pos = function (d) { return ((d - .5) / n * 100) + '%'; };
-  return '<div class="regua-mes' + (animar ? ' animar' : '') + '" role="img" aria-label="Dia ' + hoje + ' de ' + n + '. Data limite dia ' + lim + '. ' + VM.enviados + ' de ' + VM.esperando + ' clientes com guia enviada.">' +
+  return '<div class="regua-mes' + (animar ? ' animar' : '') + '" role="img" aria-label="' + (noMes ? 'Dia ' + hoje + ' de ' + n + '. ' : pz.encerrado ? 'Mês encerrado. ' : 'Mês ainda não começou. ') + 'Data limite dia ' + lim + '. ' + VM.enviados + ' de ' + VM.esperando + ' clientes com guia enviada.">' +
     '<div class="dias" style="grid-template-columns:repeat(' + n + ',1fr)">' + dias + '</div>' +
-    '<div class="marcas"><span style="left:' + pos(hoje) + ';color:var(--accent-fg)">hoje</span><span style="left:' + pos(lim) + ';color:var(--warn)">limite</span></div>' +
+    '<div class="marcas' + (noMes && hoje !== lim && Math.abs(hoje - lim) <= 4 ? ' duas' : '') + '">' + (noMes && hoje === lim ? '<span style="' + (lim > n - 4 ? 'right:0;transform:none' : 'left:' + pos(lim)) + ';color:var(--warn)">hoje · limite</span>' : (noMes ? '<span style="left:' + pos(hoje) + ';color:var(--accent-fg)">hoje</span>' : '') + '<span class="lim" style="left:' + pos(lim) + ';color:var(--warn)">limite</span>') + '</div>' +
     '<div class="progresso"><div class="barra"><i style="width:' + pct + '%"></i></div><span class="num"><b style="font-weight:600">' + VM.enviados + '</b> <span class="t2">de ' + VM.esperando + ' clientes com guia enviada</span></span></div></div>';
 }
 function painelRodada() {
@@ -808,7 +865,7 @@ function desenharLote() {
   }
   if (S.tela !== 'hoje') ids = [];
   el.classList.toggle('on', ids.length > 0);
-  el.innerHTML = ids.length ? '<span><b class="num">' + ids.length + '</b> <span class="t2">' + (ids.length === 1 ? 'guia selecionada' : 'guias selecionadas') + '</span></span><button class="btn p fan" data-acao="limparSel">Limpar</button><button class="btn p pri" data-acao="enviarSel">' + ic('mail') + 'Enviar ' + plural(ids.length, 'guia', 'guias') + ' por e-mail</button>' : '';
+  el.innerHTML = ids.length ? '<span><b class="num">' + ids.length + '</b> <span class="t2">' + (ids.length === 1 ? 'guia selecionada' : 'guias selecionadas') + '</span></span><button class="btn p fan" data-acao="limparSel">Limpar</button><button class="btn p pri" data-acao="enviarSel">' + ic('mail') + '<span class="longo">Enviar ' + plural(ids.length, 'guia', 'guias') + ' por e-mail</span><span class="curto">Enviar ' + ids.length + '</span></button>' : '';
 }
 
 
@@ -898,7 +955,7 @@ function gavetaParc() {
     '<div class="g-corpo"><section><h3>Parcelamento</h3><dl class="dl">' +
     '<dt>Modalidade</dt><dd>' + esc(p.mod) + ' <span class="t3">· ' + esc(p.sub) + '</span></dd>' +
     '<dt>Nº do parcelamento</dt><dd><span class="mono">' + esc(p.num) + '</span><button class="btn fan p ico" data-copiar="' + esc(p.num) + '" aria-label="Copiar número">' + ic('copiar') + '</button></dd>' +
-    '<dt>Adesão</dt><dd class="num">' + (p.adesao ? esc(p.adesao) : '<span style="color:var(--warn)">falta na planilha</span>') + '</dd>' +
+    '<dt>Adesão</dt><dd class="num">' + (p.adesao ? esc(p.adesao) : '<span style="color:var(--warn)">não informada</span>') + '</dd>' +
     (p.parc ? '<dt>Parcela atual</dt><dd class="num">' + esc(p.parc) + '</dd>' : '') +
     '<dt>Valor da parcela</dt><dd class="num">' + real(p.val) + (p.venc ? ' <span class="t3">· vence ' + esc(p.venc) + '</span>' : '') + '</dd>' + (p.saldo ? '<dt>Saldo devedor</dt><dd class="num">' + esc(p.saldo) + '</dd>' : '') + (p.textoMes ? '<dt>Anotação do mês</dt><dd>' + esc(p.textoMes) + '</dd>' : '') +
     '<dt>Quem paga</dt><dd>' + (p.paga === 'qv' ? ic('banco') + 'Queiroz &amp; Venâncio <span class="t3">· a guia não vai ao cliente</span>' : 'Cliente') + '</dd>' +
@@ -906,7 +963,7 @@ function gavetaParc() {
     '<section><h3>Guias dos últimos 6 meses</h3><div class="regua-g">' + p.meses.map(function (m, j) { var mm = ms[j].split('-'); return '<div class="m' + (j === 5 ? ' agora' : '') + '" title="' + esc(rot[m] || '') + '"><i class="' + m + '"></i><span>' + MESES_C[+mm[1] - 1] + '</span></div>'; }).join('') + '</div>' +
     '<p class="nota" style="margin:10px 0 0">' + esc(reguaTexto(p.meses)) + '.</p></section>' +
     (p.sit === 'risco' || p.sit === 'atraso' ? '<section class="pnl" style="padding:12px 14px;border-color:color-mix(in srgb,var(--' + (p.sit === 'risco' ? 'risk' : 'warn') + ') 40%,var(--border))"><b style="font-weight:600">' + (p.sit === 'risco' ? 'Risco de rescisão' : 'Parcela em atraso') + '</b><p class="t2" style="margin:4px 0 0;font-size:var(--t-13)">' + (p.sit === 'risco' ? 'Há parcelas em atraso suficientes para rescindir. Fale com o cliente e regularize antes do próximo vencimento.' : 'Uma parcela venceu sem pagamento. Confirme com o cliente.') + '</p></section>' : '') +
-    '<p class="nota" style="margin:0">Dados da planilha de controle, linha ' + p.linha + '.</p></div>' +
+    '<p class="nota" style="margin:0">Cadastro do Quita' + (p.linha ? ' · registro ' + p.linha : '') + '.</p></div>' +
     '<div class="g-pe"><button class="btn" data-acao="editarParc">Editar</button><button class="btn" data-abrir="' + esc((VM.links || {}).pastaMes || '') + '">' + ic('pasta') + 'Abrir pasta no Drive</button><button class="btn" data-acao="verEnviosCli" data-cli="' + esc(p.cli) + '">' + ic('envios') + 'Ver envios</button>' + (/Simples|MEI/.test(p.mod) && p.cnpj && p.cnpj.length === 14 ? '<button class="btn pri" data-acao="gerarGuia" data-cnpj="' + p.cnpj + '">' + ic('play') + 'Gerar guia do mês</button>' : '') + '</div>';
   g.classList.add('on'); v.classList.add('on'); g.setAttribute('aria-hidden', 'false');
   setTimeout(function () { var b = g.querySelector('[data-acao="fecharGaveta"]'); if (b) b.focus(); }, 30);
@@ -1197,15 +1254,29 @@ function listaEmails(s) { return String(s || '').split(/[,;\s]+/).map(function (
 function emailOk(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
 function cnpjDigitos(c) { return String(c || '').replace(/\D/g, ''); }
 
+// lê a tabela inteira em páginas de 1000 (o Supabase corta cada pedido em 1000 linhas)
+function lerTudo(tabela, colunas, ordens) {
+  var tam = 1000, tudo = [];
+  function pagina(de) {
+    var q = SB.from(tabela).select(colunas);
+    (ordens || []).forEach(function (o) { q = q.order(o[0], o[1] || { ascending: true }); });
+    return q.range(de, de + tam - 1).then(function (r) {
+      if (r.error) return r;
+      tudo = tudo.concat(r.data || []);
+      return (r.data || []).length < tam ? { data: tudo, error: null } : pagina(de + tam);
+    });
+  }
+  return pagina(0);
+}
 function carregarBase(forcar) {
   if (BASE.carregando || (BASE.ok && !forcar)) return;
   BASE.velho = false;
   if (!SITE) { baseDoDemo(); return; }
   BASE.carregando = true; BASE.erro = '';
   Promise.all([
-    SB.from('clientes').select('*').order('nome').range(0, 4999),
-    SB.from('parcelamentos').select('*').order('linha_planilha', { ascending: true, nullsFirst: false }).range(0, 9999),
-    SB.from('anotacoes').select('parcelamento_id,mes,texto').range(0, 49999)
+    lerTudo('clientes', '*', [['nome'], ['id']]),
+    lerTudo('parcelamentos', '*', [['linha_planilha', { ascending: true, nullsFirst: false }], ['id']]),
+    lerTudo('anotacoes', 'parcelamento_id,mes,texto', [['parcelamento_id'], ['mes']])
   ]).then(function (rs) {
     rs.forEach(function (r) { if (r.error) throw r.error.message; });
     montarBase(rs[0].data, rs[1].data, rs[2].data);
@@ -1294,7 +1365,7 @@ function telaPlanilha() {
     (f.aba === 'parc' ? '<label class="campo"><span class="sr">Tipo</span><select data-pl-f="cat"><option value="">Todos os tipos</option>' + Object.keys(cats).sort(function (a, b) { return ordCat(a) - ordCat(b) || (a < b ? -1 : 1); }).map(function (c) { return '<option value="' + esc(c) + '"' + (f.cat === c ? ' selected' : '') + '>' + esc(c) + ' (' + cats[c] + ')</option>'; }).join('') + '</select></label>' +
       '<label class="campo"><span class="sr">Quem paga</span><select data-pl-f="paga">' + [['', 'Quem paga: todos'], ['cliente', 'Cliente paga'], ['qv', 'Q&V paga']].map(function (o) { return '<option value="' + o[0] + '"' + (f.paga === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' : '') +
     '<label class="campo"><span class="sr">Canal</span><select data-pl-f="canal">' + [['', 'E-mail e WhatsApp'], ['email', 'Recebe por e-mail'], ['whatsapp', 'Recebe pelo WhatsApp']].map(function (o) { return '<option value="' + o[0] + '"' + (f.canal === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-    (f.aba === 'parc' ? '<label class="campo"><span class="sr">Meses</span><select data-pl-f="meses">' + [1, 3, 6, 12].map(function (n) { return '<option value="' + n + '"' + (+f.meses === n ? ' selected' : '') + '>' + (n === 1 ? 'Só o mês atual' : 'Últimos ' + n + ' meses') + '</option>'; }).join('') + '</select></label>' : '') +
+    (f.aba === 'parc' ? '<label class="campo"><span class="sr">Meses</span><select data-pl-f="meses">' + [1, 3, 6, 12].map(function (n) { return '<option value="' + n + '"' + (+f.meses === n ? ' selected' : '') + '>' + (n === 1 ? 'Só ' + mesCurto(mesBase()) : 'Últimos ' + n + ' meses') + '</option>'; }).join('') + '</select></label>' : '') +
     '<label class="campo busca-l">' + ic('busca') + '<span class="sr">Filtrar</span><input data-pl-q placeholder="Filtrar por empresa, CNPJ, nº ou observação" value="' + esc(f.q) + '"></label></div>';
   h += '<div class="tab-wrap pl-wrap"><div class="pl-grade" id="pl-grade">' + gradeHtml() + '</div><div class="rodape-tab" id="pl-rodape">' + rodapePl() + '</div></div>';
   h += '<datalist id="pl-marcas">' + MARCAS_MES.map(function (m) { return '<option value="' + m + '">'; }).join('') + '</datalist>';
@@ -1601,7 +1672,7 @@ var MODELOS_PADRAO = [
 var COLS_EXP = [['empresa', 'Empresa', 42], ['cnpj', 'CNPJ', 20], ['tipo', 'Tipo de parcelamento', 34], ['categoria', 'Categoria', 16], ['numero', 'Nº parcelamento', 30], ['adesao', 'Data de adesão', 14], ['situacao', 'Situação', 14], ['paga', 'Quem paga', 18], ['canal', 'Recebe por', 12], ['emails', 'E-mails', 36], ['mes', 'Meses', 14], ['obs', 'Observação', 40]];
 var MODELOS_SALVOS = null;
 function novoExport(modelo) {
-  var base = { nome: '', cats: S.pl.cat ? [S.pl.cat] : [], sit: ['Ativo', 'Atualizar', 'Aguardando celebração'], paga: S.pl.paga || '', colunas: ['empresa', 'cnpj', 'tipo', 'numero', 'adesao', 'situacao', 'paga', 'mes', 'obs'], meses: 1, porTipo: false, ordem: 'empresa' };
+  var base = { nome: '', cats: S.pl.cat ? [S.pl.cat] : [], sit: ['Ativo', 'Atualizar', 'Aguardando celebração'], paga: S.pl.paga || '', colunas: ['empresa', 'cnpj', 'tipo', 'numero', 'adesao', 'situacao', 'paga', 'mes', 'obs'], meses: 1, mesesFixos: null, porTipo: false, ordem: 'empresa' };
   var m = modelo || {};
   Object.keys(m).forEach(function (k) { if (k !== 'fixo' && m[k] !== undefined) base[k] = JSON.parse(JSON.stringify(m[k])); });
   base.modeloAtual = m.nome || '';
@@ -1621,6 +1692,26 @@ function guardarModelos() {
   var txt = JSON.stringify(MODELOS_SALVOS);
   if (!SITE) { guardar('modelos', txt); return Promise.resolve(); }
   return SB.from('config').upsert({ chave: 'export_modelos', valor: txt }, { onConflict: 'chave' }).then(function (r) { if (r.error) throw traduzErroBanco(r.error); });
+}
+// meses que podem ir para o Excel: últimos 12 até o mês atual (ou o aberto, se for à frente) + todo mês que tenha anotação
+function mesesDisponiveis() {
+  var o = {}, topo = mesAtualCli() > mesBase() ? mesAtualCli() : mesBase();
+  ultimosMeses(topo, 12).forEach(function (m) { o[m] = 0; });
+  Object.keys(BASE.anot).forEach(function (id) { Object.keys(BASE.anot[id]).forEach(function (m) { o[m] = (o[m] || 0) + 1; }); });
+  return Object.keys(o).sort().reverse().map(function (m) { return [m, o[m]]; });
+}
+// meses do export: os escolhidos um a um, ou "últimos N" contados a partir do mês aberto no topo
+function mesesDoExport(x) {
+  if (x.mesesFixos && x.mesesFixos.length) return x.mesesFixos.slice().sort();
+  return ultimosMeses(mesBase(), x.meses || 1);
+}
+function blocoMesesExport(x) {
+  var ms = mesesDoExport(x), fixo = !!(x.mesesFixos && x.mesesFixos.length);
+  return '<div class="exp-meses"><div class="seg" role="group" aria-label="Meses no Excel">' + [[1, 'Só ' + mesCurto(mesBase())], [2, 'Últimos 2'], [3, 'Últimos 3'], [6, 'Últimos 6'], [12, 'Últimos 12']].map(function (o) {
+    return '<button type="button" data-exp-mrel="' + o[0] + '" aria-pressed="' + (!fixo && (x.meses || 1) === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+    '<details class="exp-escolher"' + (fixo || x.verMeses ? ' open' : '') + '><summary data-exp-vermeses>Escolher os meses um a um</summary><div class="exp-ck exp-mes-ck">' + mesesDisponiveis().map(function (m) {
+      return '<label><input type="checkbox" class="cb" data-exp-mes="' + m[0] + '"' + (ms.indexOf(m[0]) >= 0 ? ' checked' : '') + '><span>' + mesCurto(m[0]) + (m[0] === mesAtualCli() ? ' <span class="t3">· atual</span>' : '') + '</span>' + (m[1] ? '<span class="t3 num" title="anotações neste mês">' + m[1] + '</span>' : '') + '</label>'; }).join('') + '</div></details>' +
+    '<p class="t3 exp-resumo">Vão para o Excel: <b>' + ms.map(mesCurto).join(' · ') + '</b>' + (fixo ? '' : ' <span>(acompanha o mês aberto no topo)</span>') + '</p></div>';
 }
 function linhasExport(x) {
   var cats = x.cats, sits = x.sit;
@@ -1647,7 +1738,7 @@ function gavetaExport() {
     '<div><h3>Situação</h3><div class="exp-ck">' + Object.keys(todosSit).filter(Boolean).sort(function (a, b) { var ia = STATUS_OPC.indexOf(a), ib = STATUS_OPC.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); }).map(function (s) { return '<label><input type="checkbox" class="cb" data-exp-sit="' + esc(s) + '"' + (x.sit.indexOf(s) >= 0 ? ' checked' : '') + '><span>' + esc(s) + '</span></label>'; }).join('') + '</div></div>' +
     '<div><h3>Quem paga</h3><div class="seg" role="group" aria-label="Quem paga">' + [['', 'Todos'], ['cliente', 'Cliente'], ['qv', 'Q&V']].map(function (o) { return '<button data-exp-paga="' + o[0] + '" aria-pressed="' + (x.paga === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>' +
     '<div><h3>Colunas</h3><div class="exp-ck">' + COLS_EXP.map(function (c) { return '<label><input type="checkbox" class="cb" data-exp-col="' + c[0] + '"' + (x.colunas.indexOf(c[0]) >= 0 ? ' checked' : '') + '><span>' + c[1] + '</span></label>'; }).join('') + '</div>' +
-    (x.colunas.indexOf('mes') >= 0 ? '<label class="campo" style="margin-top:10px"><span class="sr">Quantos meses</span><select data-exp-meses>' + [1, 2, 3, 6, 12].map(function (k) { return '<option value="' + k + '"' + (x.meses === k ? ' selected' : '') + '>' + (k === 1 ? 'Só ' + mesCurto(mesBase()) : 'Últimos ' + k + ' meses') + '</option>'; }).join('') + '</select></label>' : '') + '</div>' +
+    (x.colunas.indexOf('mes') >= 0 ? blocoMesesExport(x) : '') + '</div>' +
     '<div><h3>Organização</h3><div class="exp-ck"><label><input type="checkbox" class="cb" data-exp-portipo' + (x.porTipo ? ' checked' : '') + '><span>Uma aba para cada tipo</span></label></div>' +
     '<div class="seg" role="group" aria-label="Ordenar" style="margin-top:8px">' + [['empresa', 'Por empresa'], ['tipo', 'Por tipo']].map(function (o) { return '<button data-exp-ordem="' + o[0] + '" aria-pressed="' + (x.ordem === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
     '<div class="form-q"><label class="cp"><span>Nome do arquivo</span><input data-exp-arquivo value="' + esc(x.arquivo) + '"></label>' +
@@ -1659,13 +1750,15 @@ document.addEventListener('click', function (ev) {
   if (!S.exp) return;
   var t = ev.target, x = S.exp;
   var ap = t.closest('[data-exp-apagar]'); if (ap) { ev.stopPropagation(); var i = +ap.getAttribute('data-exp-apagar'); MODELOS_SALVOS.splice(i, 1); guardarModelos().then(function () { aviso('Modelo apagado.'); }).catch(function (m) { aviso('Não apagou: ' + m); }); return gaveta(); }
+  var mr = t.closest('[data-exp-mrel]'); if (mr) { x.meses = +mr.getAttribute('data-exp-mrel'); x.mesesFixos = null; x.modeloAtual = ''; return gaveta(); }
+  if (t.closest('[data-exp-vermeses]')) { x.verMeses = !x.verMeses; return; }
   var md = t.closest('[data-exp-modelo]'); if (md) { var mods = MODELOS_PADRAO.concat(MODELOS_SALVOS || []), m = mods[+md.getAttribute('data-exp-modelo')]; S.exp = novoExport(Object.assign({}, m.fixo && m !== MODELOS_PADRAO[0] ? { sit: MODELOS_PADRAO[0].sit, colunas: MODELOS_PADRAO[0].colunas, meses: 1, porTipo: false, paga: '' } : {}, m)); return gaveta(); }
   var pg = t.closest('[data-exp-paga]'); if (pg) { x.paga = pg.getAttribute('data-exp-paga'); x.modeloAtual = ''; return gaveta(); }
   var od = t.closest('[data-exp-ordem]'); if (od) { x.ordem = od.getAttribute('data-exp-ordem'); return gaveta(); }
   if (t.closest('[data-exp-salvarmodelo]')) {
     var nome = (document.querySelector('[data-exp-nomemodelo]').value || '').trim();
     if (!nome) return aviso('Dê um nome ao modelo.');
-    var novo = { nome: nome, cats: x.cats, sit: x.sit, paga: x.paga, colunas: x.colunas, meses: x.meses, porTipo: x.porTipo, ordem: x.ordem };
+    var novo = { nome: nome, cats: x.cats, sit: x.sit, paga: x.paga, colunas: x.colunas, meses: x.meses, mesesFixos: x.mesesFixos || null, porTipo: x.porTipo, ordem: x.ordem };
     MODELOS_SALVOS = (MODELOS_SALVOS || []).filter(function (m) { return m.nome !== nome; }).concat([novo]);
     x.modeloAtual = nome; x.novoModelo = '';
     guardarModelos().then(function () { aviso('Modelo "' + nome + '" salvo.'); }).catch(function (m) { aviso('Não salvou o modelo: ' + m); });
@@ -1680,6 +1773,7 @@ document.addEventListener('change', function (ev) {
   if (t.matches('[data-exp-sit]')) { tog(x.sit, t.getAttribute('data-exp-sit'), t.checked); return gaveta(); }
   if (t.matches('[data-exp-col]')) { tog(x.colunas, t.getAttribute('data-exp-col'), t.checked); return gaveta(); }
   if (t.matches('[data-exp-meses]')) { x.meses = +t.value; return; }
+  if (t.matches('[data-exp-mes]')) { if (!x.mesesFixos) x.mesesFixos = mesesDoExport(x).slice(); x.verMeses = true; tog(x.mesesFixos, t.getAttribute('data-exp-mes'), t.checked); if (!x.mesesFixos.length) { x.mesesFixos = null; x.meses = 1; aviso('Nenhum mês marcado: voltei para ' + mesCurto(mesBase()) + '.'); } return gaveta(); }
   if (t.matches('[data-exp-portipo]')) { x.porTipo = t.checked; return; }
 });
 document.addEventListener('input', function (ev) {
@@ -1689,7 +1783,7 @@ document.addEventListener('input', function (ev) {
 });
 
 function baixarExcel(x) {
-  var linhas = linhasExport(x), ms = ultimosMeses(mesBase(), x.meses || 1);
+  var linhas = linhasExport(x), ms = mesesDoExport(x);
   var cols = [];
   COLS_EXP.forEach(function (c) {
     if (x.colunas.indexOf(c[0]) < 0) return;
@@ -1924,9 +2018,19 @@ function telaLogin(msg, modo) {
   for (var i = 0; i < campos.length; i++) if (!campos[i].value) { alvo = campos[i]; break; }
   (alvo || el.querySelector('button')).focus();
 }
+// se o Quita ficou aberto e o mês virou, abre o mês novo sozinho (só se a pessoa estava no mês corrente)
+function checarVirada() {
+  if (!REAL || !VM || !S.mesAuto || document.hidden) return;
+  var m = mesAtualCli();
+  if (m > S.mesAuto && VM.competencia === S.mesAuto) { S.mesAuto = m; aviso('Virou o mês: abrindo ' + mesExt(m) + '.'); carregar(m); if (BASE.ok) BASE.velho = true; }
+}
+document.addEventListener('visibilitychange', checarVirada);
+setInterval(checarVirada, 5 * 60 * 1000);
 function entrarNoApp() {
   var l = document.getElementById('login'); if (l) l.remove();
   document.body.classList.remove('sem-sessao');
+  S.mesAuto = mesAtualCli();
+  lerPapel();
   carregar('');
 }
 document.addEventListener('click', function (ev) {
@@ -1951,6 +2055,57 @@ document.addEventListener('submit', function (ev) {
     SB.auth.updateUser({ password: f.senha.value }).then(function (r) { if (r.error) return fim(traduzAuth(r.error)); history.replaceState(null, '', location.pathname); entrarNoApp(); aviso('Senha nova salva.'); }, function (e) { fim(traduzAuth(e)); });
   }
 });
+/* ---- perfis de acesso ----
+   admin    : tudo
+   operador : vê tudo, anota o mês, marca WhatsApp/e-mail como enviado e anexa guias. Não envia e-mail, não roda Serpro,
+              não exclui nem mexe em cadastro ou configurações.
+   leitura  : só vê.
+   A proteção de verdade está no banco (RLS) e no script do Google; aqui a tela só esconde e bloqueia o que o perfil não pode. */
+var PAPEL = 'admin', PODE = { editar: true, excluir: true, enviar: true, rodar: true, config: true, anexar: true, marcar: true, anotar: true };
+var NOME_PAPEL = { admin: 'Administrador', operador: 'Operador', leitura: 'Somente leitura' };
+function definirPapel(p) {
+  PAPEL = NOME_PAPEL[p] ? p : 'leitura';
+  var adm = PAPEL === 'admin', op = PAPEL === 'operador';
+  PODE = { editar: adm, excluir: adm, enviar: adm, rodar: adm, config: adm, anexar: adm || op, marcar: adm || op, anotar: adm || op };
+  document.body.setAttribute('data-papel', PAPEL);
+  if (VM) desenhar();
+}
+function lerPapel() {
+  if (!SB) return;
+  SB.rpc('meu_papel').then(function (r) {
+    // função ainda não criada no banco (versão antiga): mantém admin, o banco continua barrando quem não é admin
+    if (r.error) return definirPapel(/PGRST202|does not exist|Could not find/i.test(r.error.message || r.error.code || '') ? 'admin' : 'leitura');
+    definirPapel(r.data);
+  }, function () { definirPapel('leitura'); });
+}
+var REGRAS_PAPEL = [
+  ['enviar', '[data-acao="enviarTodos"],[data-acao="enviarSel"],[data-acao="enviarEsel"],[data-acao="enviarEnv"],[data-acao="testeEnv"],[data-acao="enviarProntos"],[data-acao="selTodos"],[data-acao="outlook"]'],
+  ['rodar', '[data-acao="rodar"],[data-acao="rodarTodos"],[data-acao="rodarDeNovo"],[data-acao="rodarAlguns"],[data-acao="confirmaRodada"],[data-acao="gerarGuia"]'],
+  ['editar', '[data-acao="novoParc"],[data-acao="novoParcCli"],[data-acao="editarParc"],[data-acao="editarCli"],[data-salvar-parc],[data-acao="salvarCli"],[data-pl-acao="novo"],[data-acao="baixarEmp"],[data-lixo],[data-pl-lote-sel],[data-pl-lote^="canal"],[data-pl-lote^="envio_ativo"],[data-exp-salvarmodelo],[data-exp-apagar]'],
+  ['excluir', '[data-pl-acao="excluir"],[data-pl-acao="simExcluir"]'],
+  ['config', '[data-salvar]'],
+  ['anexar', '[data-acao="abrirAnexar"],[data-anx-arq],[data-acao="lerGuias"],[data-acao="relerEmp"]'],
+  ['marcar', '[data-wpp],[data-desfazer],[data-mail-enviado],[data-desfazer-mail]'],
+  ['anotar', '[data-pl-lote^="mes:"]']
+];
+var FRASE_PODE = { enviar: 'enviar e-mails', rodar: 'rodar consultas no Serpro', editar: 'alterar cadastros', excluir: 'excluir', config: 'mudar configurações', anexar: 'anexar guias', marcar: 'marcar envios', anotar: 'anotar o mês' };
+function permissaoDo(el) {
+  for (var i = 0; i < REGRAS_PAPEL.length; i++) if (el.closest(REGRAS_PAPEL[i][1])) return REGRAS_PAPEL[i][0];
+  var ln = el.closest('[data-linha]');
+  if (ln && VM && VM.fila) { var x = VM.fila.filter(function (y) { return y.id === ln.getAttribute('data-linha'); })[0]; if (x) return x.ac === 'email' ? 'enviar' : x.ac === 'wpp' ? 'marcar' : x.ac === 'confirmar' ? 'editar' : null; }
+  var td = el.closest('td.ed'); if (td) return /\|m:/.test(td.getAttribute('data-ed') || '') ? 'anotar' : 'editar';
+  if (el.closest('[data-sit-linha]')) return 'editar';
+  return null;
+}
+function barrarSemPermissao(ev) {
+  if (PAPEL === 'admin' || !ev.target || !ev.target.closest) return;
+  var need = permissaoDo(ev.target); if (!need || PODE[need]) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  if (ev.type !== 'keydown') aviso('Seu perfil (' + NOME_PAPEL[PAPEL] + ') não pode ' + FRASE_PODE[need] + '. Peça ao administrador.');
+}
+document.addEventListener('click', barrarSemPermissao, true);
+document.addEventListener('change', barrarSemPermissao, true);
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === 'F2') barrarSemPermissao(ev); }, true);
 function iniciarSite() {
   SB = window.supabase.createClient(SITE.url, SITE.chave, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   var recuperando = /type=recovery/.test(location.hash);
@@ -2098,7 +2253,7 @@ function telaConfig() {
     selo('pasta', 'Google Drive', 'pasta Guias QV - Parcelamentos', true, L.raiz ? '<button class="btn p fan" data-abrir="' + esc(L.raiz) + '">Abrir</button>' : null) +
     selo('escudo', 'Certificado digital', 'válido até ' + esc(c.certificado || '—'), true) + '</div></section>';
   h += '<section class="pnl"><h2>Manutenção</h2><p class="d">Revisões que precisam de você. Abrem a página de melhorias.</p><div class="selos-int">' +
-    selo('alerta', 'Dados faltando na planilha', c.faltando + ' itens', !c.faltando, L.melhorias ? '<button class="btn p fan" data-abrir="' + esc(L.melhorias) + '">Ver</button>' : null) +
+    selo('alerta', 'Dados faltando no cadastro', c.faltando + ' itens', !c.faltando, L.melhorias ? '<button class="btn p fan" data-abrir="' + esc(L.melhorias) + '">Ver</button>' : null) +
     selo('copiar', 'Guias repetidas', c.duplicadas + ' cópias', !c.duplicadas, L.melhorias ? '<button class="btn p fan" data-abrir="' + esc(L.melhorias) + '">Ver</button>' : null) +
     selo('clientes', 'Nomes para limpar', c.nomes + ' propostos', !c.nomes, L.melhorias ? '<button class="btn p fan" data-abrir="' + esc(L.melhorias) + '">Ver</button>' : null) +
     selo('guias', 'Resumo do mês em PDF', 'para a diretoria', true, '<button class="btn p" data-acao="resumo">Gerar</button>') + '</div>' +
@@ -2153,6 +2308,7 @@ function lerArquivo(arq) {
   return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = function () { ko('não consegui ler o arquivo'); }; r.readAsDataURL(arq); });
 }
 function anexar(lista) {
+  if (!PODE.anexar) return aviso('Seu perfil (' + NOME_PAPEL[PAPEL] + ') não pode anexar guias.');
   var arqs = [].filter.call(lista, function (f) { return /\.pdf$/i.test(f.name) || f.type === 'application/pdf'; });
   var ignorados = lista.length - arqs.length;
   if (ignorados) aviso(plural(ignorados, 'arquivo ignorado', 'arquivos ignorados') + ': só PDF.');
@@ -2200,9 +2356,9 @@ function formParc(p, empresaPadrao) {
   var emp = p ? p.cli : (empresaPadrao || '');
   var tipoAtual = p ? (p.tipoOrig || (p.sub ? p.mod + ' - ' + p.sub : p.mod)) : tipos[0];
   return '<form class="form-q" data-form-parc="' + (p ? p.id : 'novo') + '" onsubmit="return false">' +
-    campo('Empresa (como aparece na coluna B)', 'empresa', emp, ' list="lst-emp" required autocomplete="off"', 'Escolha um cliente da lista ou digite um nome novo.') + listaOpcoes('lst-emp', Object.keys(cliCnpj).length ? Object.keys(cliCnpj).sort() : (VM.clientes || []).map(function (c) { return c.cli; })) +
+    campo('Empresa', 'empresa', emp, ' list="lst-emp" required autocomplete="off"', 'Escolha um cliente da lista ou digite um nome novo.') + listaOpcoes('lst-emp', Object.keys(cliCnpj).length ? Object.keys(cliCnpj).sort() : (VM.clientes || []).map(function (c) { return c.cli; })) +
     '<div class="dupla">' + campo('CNPJ', 'cnpj', p ? cnpj(p.cnpj) : cnpj(cliCnpj[emp] || ''), ' inputmode="numeric" placeholder="00.000.000/0000-00"') + campo('Nº do parcelamento', 'numero', p ? p.num : '', ' autocomplete="off"') + '</div>' +
-    campo('Modalidade (como na coluna A)', 'tipo', tipoAtual, ' list="lst-tipo" required autocomplete="off"', 'As opções são as que já existem na planilha.') + listaOpcoes('lst-tipo', tipos) +
+    campo('Modalidade', 'tipo', tipoAtual, ' list="lst-tipo" required autocomplete="off"', 'Escolha uma modalidade já usada ou digite uma nova.') + listaOpcoes('lst-tipo', tipos) +
     '<div class="dupla">' + campo('Data de adesão', 'adesao', p ? p.adesao : '', ' placeholder="dd/mm/aaaa" inputmode="numeric"') + escolha('Situação', 'status', (o.situacoes && o.situacoes.length ? o.situacoes : STATUS_OPC), p ? (p.status || 'Ativo') : 'Ativo') + '</div>' +
     '<div class="dupla">' + escolha('Quem paga', 'responsavel', [['Cliente', 'Cliente'], ['Queiroz e Venancio', 'Queiroz & Venâncio']], p && p.paga === 'qv' ? 'Queiroz e Venancio' : 'Cliente') +
     campo('Anotação de ' + esc(mesExt(VM.competencia)), 'anotacao', p ? (p.textoMes || '') : '', ' list="lst-anot" autocomplete="off"', 'Ex.: Enviado, Cliente entra e baixa.') + listaOpcoes('lst-anot', ['Enviado', 'Cliente entra e baixa', 'Débito automático', 'Verificar']) + '</div>' +
@@ -2238,7 +2394,7 @@ function salvarParc(id, botao) {
 }
 function formCli(c) {
   return '<form class="form-q" data-form-cli onsubmit="return false">' +
-    campo('Nome do cliente (coluna B)', 'empresa', c.cli, ' required', 'Se mudar, troca em todas as linhas, na aba Envio e nas pastas do Drive.') +
+    campo('Nome do cliente', 'empresa', c.cli, ' required', 'Se mudar, troca em todas as linhas, na aba Envio e nas pastas do Drive.') +
     campo('CNPJ', 'cnpj', cnpj(c.cnpj), ' inputmode="numeric" placeholder="00.000.000/0000-00"', 'Grava em todas as linhas do cliente.') +
     '<div class="dupla">' + escolha('Recebe as guias por', 'canal', [['email', 'E-mail (automático)'], ['whatsapp', 'WhatsApp']], c.canalAba || (c.canal === 'email' ? 'email' : 'whatsapp')) + escolha('Enviar até o dia', 'enviar_ate', [['', 'Data limite geral']].concat(Array.apply(null, Array(28)).map(function (_, i) { return [String(i + 1), 'Dia ' + (i + 1)]; })), c.ate ? String(c.ate) : '') + '</div>' +
     campo('E-mails (Para)', 'para', (c.para || []).join(', '), ' placeholder="financeiro@cliente.com.br, outro@cliente.com.br"') + campo('Com cópia (Cc)', 'cc', (c.cc || []).join(', ')) +
@@ -2261,7 +2417,7 @@ function salvarCli(botao) {
     c.cli = d.empresa.trim(); if (dig) c.cnpj = dig; c.canal = d.canal; c.canalAba = d.canal; c.para = d.para.split(/[,;\s]+/).filter(function (x) { return /@/.test(x); }); c.cc = d.cc.split(/[,;\s]+/).filter(function (x) { return /@/.test(x); });
     c.assunto = d.assunto; c.saud = d.saudacao; c.ate = parseInt(d.enviar_ate, 10) || 0; c.ativoEnvio = d.ativo !== 'Nao'; c.nota = d.nota;
     S.cliAberto = c.cli; S.cliEdit = false;
-    aviso(renomeou ? 'Cliente renomeado na planilha, na aba Envio e nas pastas.' : 'Dados do cliente salvos.');
+    aviso(renomeou ? 'Cliente renomeado no Quita e nas pastas do Drive.' : 'Dados do cliente salvos.');
     desenhar();
     if (REAL && renomeou) carregar(VM.competencia);
   };
@@ -2337,14 +2493,14 @@ document.addEventListener('click', function (ev) {
     else if (x.ac === 'rodadas') { S.tela = 'rodadas'; desenhar(); }
     else if (x.ac === 'envios') { S.tela = 'envios'; S.envAberto = x.chave; desenhar(); }
     else if (x.ac === 'guia' && x.link) window.open(x.link, '_blank');
-    else if (x.ac === 'confirmar' && x.linhaNovo && REAL) { ln.classList.add('carregando'); api('quitaAprovarNovo', x.linhaNovo, {}).then(function (r) { VM.fila = VM.fila.filter(function (y) { return y !== x; }); aviso('Gravado no controle (linha ' + r.linha + '). Complete a data de adesão.'); desenhar(); if (SITE) { S.atualizando = true; desenharTopo(); api('quitaSincronizar', mesBase()).then(function (d) { S.atualizando = false; S.geradoEm = new Date().toISOString(); aplicarVM(d, true); }).catch(function () { S.atualizando = false; desenharTopo(); }); } }).catch(falhou); }
-    else if (x.ac === 'confirmar') { VM.fila = VM.fila.filter(function (y) { return y !== x; }); aviso('Parcelamento gravado na planilha.'); desenhar(); }
+    else if (x.ac === 'confirmar' && x.linhaNovo && REAL) { ln.classList.add('carregando'); api('quitaAprovarNovo', x.linhaNovo, {}).then(function (r) { VM.fila = VM.fila.filter(function (y) { return y !== x; }); aviso('Parcelamento confirmado no Quita. Complete a data de adesão.'); desenhar(); if (SITE) { S.atualizando = true; desenharTopo(); api('quitaSincronizar', mesBase()).then(function (d) { S.atualizando = false; S.geradoEm = new Date().toISOString(); aplicarVM(d, true); }).catch(function () { S.atualizando = false; desenharTopo(); }); } }).catch(falhou); }
+    else if (x.ac === 'confirmar') { VM.fila = VM.fila.filter(function (y) { return y !== x; }); aviso('Parcelamento confirmado.'); desenhar(); }
     else { S.tela = 'parcelamentos'; S.pf.q = x.cli; desenhar(); }
     return;
   }
   if (t.id === 'gveu') { if (S.exp || S.tela === 'planilha') { S.exp = null; S.novoParc = false; return gaveta(); } S.parcAberto = null; S.envAberto = null; S.cliAberto = null; S.parcEdit = false; S.cliEdit = false; S.novoParc = false; return desenhar(); }
   var ab = t.closest('[data-abrir]'); if (ab) { if (ab.getAttribute('data-abrir')) window.open(ab.getAttribute('data-abrir'), '_blank'); return; }
-  var cp2 = t.closest('[data-comp]'); if (cp2) { S.compAberto = false; if (REAL) return carregar(cp2.getAttribute('data-comp')); VM.competencia = cp2.getAttribute('data-comp'); return desenhar(); }
+  var cp2 = t.closest('[data-comp]'); if (cp2) { S.compAberto = false; S.mesAuto = cp2.getAttribute('data-comp') === mesAtualCli() ? mesAtualCli() : null; if (BASE.ok) BASE.velho = true; if (REAL) return carregar(cp2.getAttribute('data-comp')); VM.competencia = cp2.getAttribute('data-comp'); return desenhar(); }
   if (S.compAberto && !t.closest('[data-acao="competencia"]')) { S.compAberto = false; desenharTopo(); }
   var es2 = t.closest('[data-escopo]'); if (es2) { S.escolha = es2.getAttribute('data-escopo') === 'alguns' ? (S.escolha || {}) : null; return desenharConteudo(); }
   if (t.matches('[data-escolha]')) { S.escolha[t.getAttribute('data-escolha')] = t.checked; return desenharConteudo(); }
@@ -2370,6 +2526,7 @@ document.addEventListener('click', function (ev) {
   var a = t.closest('[data-acao]'); if (!a) return;
   var ac = a.getAttribute('data-acao');
   if (ac === 'buscar') return abrirBusca();
+  if (ac === 'escritorio') { S.tela = 'config'; S.parcAberto = null; S.envAberto = null; S.cliAberto = null; return desenhar(); }
   if (ac === 'fecharGaveta') { if (S.exp || S.tela === 'planilha') { S.exp = null; S.novoParc = false; return gaveta(); } var ant = S.parcAberto, antE = S.envAberto; S.parcAberto = null; S.envAberto = null; S.cliAberto = null; S.parcEdit = false; S.cliEdit = false; S.novoParc = false; gaveta(); desenharConteudo(); var r = document.querySelector(ant ? '[data-parc="' + ant + '"]' : '[data-linha-env="' + antE + '"] button'); if (r) r.focus(); return; }
   if (ac === 'limparEsel') { S.esel = {}; return desenhar(); }
   if (ac === 'novoParc') { S.novoParc = true; S.parcAberto = null; S.cliAberto = null; return gaveta(); }
